@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 340px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f0f4ff;
+      color: #333;
+    }
+    h2 { font-size: 18px; margin-bottom: 16px; color: #222; }
+    .section { margin-bottom: 18px; }
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .section-head .section-title { margin-bottom: 0; }
+    .custom-toggle {
+      border: 1px solid #ccd5ff;
+      border-radius: 6px;
+      background: #fff;
+      color: #4b63c7;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      line-height: 1.2;
+    }
+    .custom-toggle:hover,
+    .custom-toggle.active {
+      background: #eef1ff;
+      border-color: #5b7fff;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .preset-btn {
+      padding: 10px 6px;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      transition: all 0.15s;
+      background: #fff;
+      color: #333;
+    }
+    .preset-btn:hover { border-color: #5b7fff; }
+    .preset-btn.active { border-color: #5b7fff; background: #eef1ff; }
+    .preset-preview {
+      display: flex;
+      gap: 1px;
+      margin-bottom: 4px;
+      justify-content: center;
+    }
+    .preset-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+    .preset-name { font-size: 12px; }
+    .preset-desc { font-size: 10px; color: #999; margin-top: 2px; }
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .hint {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #fff7ed;
+      color: #9a3412;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    .custom-panel {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid #dde4ff;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .custom-panel.open { display: grid; }
+    .custom-panel.single { grid-template-columns: 1fr; }
+    .field label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 11px;
+      color: #666;
+      font-weight: 600;
+    }
+    .field input {
+      width: 100%;
+      height: 32px;
+      padding: 6px 8px;
+      border: 1px solid #ccd3ee;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #333;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: #5b7fff;
+      box-shadow: 0 0 0 2px rgba(91, 127, 255, 0.14);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .toggle-label { font-size: 13px; font-weight: 600; color: #444; }
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: #ccc;
+      border-radius: 12px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .toggle input:checked + .toggle-slider { background: #5b7fff; }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+    .preview {
+      background: #fff;
+      border: 1px solid #dde;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 17px;
+      line-height: 2;
+      text-align: left;
+      margin-bottom: 16px;
+      word-break: break-all;
+      user-select: none;
+    }
+    .preview-desc {
+      font-size: 11px;
+      color: #999;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .btn-primary { background: #5b7fff; color: white; }
+    .btn-secondary { background: #e0e0e0; color: #333; }
+    .btn:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <h2>仿生阅读</h2>
+
+  <div class="toggle-row">
+    <span class="toggle-label">启用阅读辅助</span>
+    <label class="toggle">
+      <input type="checkbox" id="enableToggle" checked>
+      <span class="toggle-slider"></span>
+    </label>
+  </div>
+
+  <div class="section">
+    <div class="section-title">配色方案</div>
+    <div class="preset-grid" id="colorPresets"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">渐变节奏</div>
+    <div class="preset-grid" id="depthPresets"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">输出速度</div>
+      <button class="custom-toggle" id="speedCustomBtn" type="button">自定义</button>
+    </div>
+    <div class="control-grid" id="speedPresets"></div>
+    <div class="custom-panel" id="speedCustomPanel">
+      <div class="field">
+        <label for="customCharsPerTick">每次字符</label>
+        <input id="customCharsPerTick" type="number" min="1" max="1000" step="1">
+      </div>
+      <div class="field">
+        <label for="customTickDelayMs">间隔毫秒</label>
+        <input id="customTickDelayMs" type="number" min="0" max="1000" step="10">
+      </div>
+    </div>
+    <div class="hint">速度过快可能会导致电脑卡顿，长文章建议使用“标准”或“慢速”。</div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">文字间距</div>
+      <button class="custom-toggle" id="spacingCustomBtn" type="button">自定义</button>
+    </div>
+    <div class="control-grid" id="spacingPresets"></div>
+    <div class="custom-panel single" id="spacingCustomPanel">
+      <div class="field">
+        <label for="customLetterSpacing">间距 px</label>
+        <input id="customLetterSpacing" type="number" min="-5" max="20" step="0.1">
+      </div>
+    </div>
+  </div>
+
+  <div class="preview-desc">效果预览</div>
+  <div class="preview" id="preview">When difficulty thinking focuses for all people</div>
+
+  <button class="btn btn-secondary" id="resetBtn">重置</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
