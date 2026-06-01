@@ -12,6 +12,9 @@ A browser extension designed to enhance reading focus through layered visual gui
 * Built-in performance protection system
 * Streaming text processing for large pages
 
+![[ScreenShot_2026-06-01_103804_390.png]]
+
+![[ScreenShot_2026-06-01_103730_066.png]]
 ## Why This Project?
 
 Most bionic reading tools only bold the first few characters of words.
